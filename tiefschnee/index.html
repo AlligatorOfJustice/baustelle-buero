@@ -20,7 +20,7 @@
   html, body { margin: 0; }
   body { background: var(--snow); color: var(--text); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden; }
   a { color: var(--ice); }
-  canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; }
+  canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; image-rendering: pixelated; image-rendering: crisp-edges; }
   #slope { z-index: 0; }
   #action { z-index: 3; }
   .pix { font-family: 'Silkscreen', monospace; font-weight: 700; letter-spacing: .04em; }
@@ -28,6 +28,12 @@
   .hud { position: fixed; top: 12px; right: 12px; z-index: 4; background: var(--navy); color: var(--text);
          border: 3px solid var(--ink); padding: 6px 10px; font-size: 16px; box-shadow: 4px 4px 0 rgba(14,12,34,.35); }
   .hud b { color: var(--sun); }
+  .mini { position: fixed; top: 12px; left: 12px; z-index: 4; font-size: 13px; padding: 8px 12px; box-shadow: 0 4px 0 #9c6c10;
+          opacity: 0; transform: translateY(-8px); transition: opacity .25s, transform .25s; pointer-events: none; }
+  .mini.on { opacity: 1; transform: none; pointer-events: auto; }
+  .start .btn { align-self: flex-start; }
+  @media (max-width: 520px) { .start .btn { font-size: 15px; padding: 14px 16px; } }
+  .start .soon { color: var(--navy); margin: 10px 0 22px; font-weight: 600; }
 
   main { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding: 0 18px; }
   .start { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; padding: 60px 0 40px; }
@@ -44,13 +50,13 @@
   @keyframes bob { 50% { transform: translateY(6px); } }
 
   h2 { font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 20px; color: var(--sun); margin: 0 0 10px; letter-spacing: .05em; }
-  .gap { height: 34vh; }
+  .gap { height: 20vh; }
   .sign { display: inline-block; background: var(--sun); color: var(--navy); border: 3px solid var(--ink); padding: 4px 10px; font-size: 13px; margin-bottom: 10px; }
   .shots { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x mandatory; }
   .shots img { width: 200px; height: auto; border: 3px solid var(--ink); box-shadow: 5px 5px 0 rgba(14,12,34,.3); scroll-snap-align: start; flex: none; }
   .small { font-size: 15px; color: var(--muted); }
 
-  .finish { margin-top: 18vh; padding-bottom: 40px; text-align: center; }
+  .finish { margin-top: 12vh; padding-bottom: 20px; text-align: center; }
   .flag { height: 30px; border: 3px solid var(--ink); margin-bottom: 0;
           background: repeating-conic-gradient(var(--navy) 0 25%, #fff 0 50%) 0 0 / 30px 30px; }
   .finish .card { border-top: none; }
@@ -65,17 +71,19 @@
 <canvas id="slope" class="layer" aria-hidden="true"></canvas>
 <canvas id="action" class="layer" aria-hidden="true"></canvas>
 <div class="hud pix" aria-hidden="true"><b id="meters">0</b> M</div>
+<a class="btn mini" id="mini" href="https://apps.apple.com/ch/app/tiefschnee/id6825474063">App Store</a>
 
 <main>
-  <section class="start">
+  <section class="start" id="start">
     <h1>Tiefschnee</h1>
+    <a class="btn" href="https://apps.apple.com/ch/app/tiefschnee/id6825474063">Gratis im App Store</a>
+    <span class="soon">Android: bald in Google Play</span>
     <div class="card">
       <p class="lead">Wedle durch frischen Pulver, spring über Wechten und lass dich nicht vom Wildhüter erwischen.</p>
-      <a class="btn" href="https://apps.apple.com/ch/app/tiefschnee/id6825474063">Gratis im App Store</a>
-      <span class="soon">Android: bald in Google Play</span>
     </div>
     <div class="hint">Scroll und fahr los ↓</div>
   </section>
+
 
   <div class="gap"></div>
   <section class="card">
@@ -108,15 +116,7 @@
     </div>
   </section>
 
-  <div class="gap"></div>
-  <section class="card">
-    <span class="sign pix">Hütte</span>
-    <h2>Hilfe</h2>
-    <p>Fragen, Fehler oder Ideen? Schreib mir: <a href="mailto:developer@baustelle-buero.ch">developer@baustelle-buero.ch</a></p>
-    <p><b>Käufe wiederherstellen:</b> Im Spiel unter «Einstellungen» auf «Käufe wiederherstellen» tippen, mit derselben Apple-ID bzw. demselben Google-Konto wie beim Kauf.</p>
-    <p><b>Werbung:</b> Deine Einwilligung änderst du im Spiel unter «Werbe-Einwilligung ändern». Mit «Werbung entfernen» oder «Premium» verschwindet sie ganz.</p>
-    <p class="small en" lang="en">English: Tiefschnee is a retro ski game, <a href="https://apps.apple.com/app/tiefschnee/id6825474063">free on the App Store</a>. Questions: developer@baustelle-buero.ch. Restore purchases and ad consent are in the game's settings.</p>
-  </section>
+
 
   <section class="finish" id="ziel">
     <div class="flag" aria-hidden="true"></div>
@@ -127,7 +127,17 @@
       <span class="soon">Android: bald in Google Play · Gratis mit Werbung, einmalige Käufe ohne Abo</span>
     </div>
   </section>
+
+  <section class="card">
+    <span class="sign pix">Hütte</span>
+    <h2>Hilfe</h2>
+    <p>Fragen, Fehler oder Ideen? Schreib mir: <a href="mailto:developer@baustelle-buero.ch">developer@baustelle-buero.ch</a></p>
+    <p><b>Käufe wiederherstellen:</b> Im Spiel unter «Einstellungen» auf «Käufe wiederherstellen» tippen, mit derselben Apple-ID bzw. demselben Google-Konto wie beim Kauf.</p>
+    <p><b>Werbung:</b> Deine Einwilligung änderst du im Spiel unter «Werbe-Einwilligung ändern». Mit «Werbung entfernen» oder «Premium» verschwindet sie ganz.</p>
+    <p class="small en" lang="en">English: Tiefschnee is a retro ski game, <a href="https://apps.apple.com/app/tiefschnee/id6825474063">free on the App Store</a>. Questions: developer@baustelle-buero.ch. Restore purchases and ad consent are in the game's settings.</p>
+  </section>
 </main>
+
 
 <footer>
   <div class="card">
@@ -137,171 +147,226 @@
 
 <script>
 (() => {
+  // Drawing code taken from the game (tiefschnee.html): same palette, snow, trees, skier and warden.
+  // Everything is drawn on small canvases in game pixels and scaled up without smoothing.
+  const C = {
+    snowHi: '#f7f5ff', snow: '#e7e8f8', snowMid: '#d7daf1', snowLo: '#c5c9e7',
+    shadow: 'rgba(86,80,170,0.26)', groove: '#cfd2ec', track: '#aeb3dc',
+    pineHi: '#4f9a72', pineMid: '#2f7058', pineLo: '#1d4a44', trunk: '#5b3a3a',
+    jacket: '#e8434f', jacketLo: '#a92a3d', pants: '#2b2d5c', pantsLo: '#1c1d40',
+    beanie: '#ffc23d', skin: '#f2b08a', goggle: '#3fd0e0', ski: '#ff8a3d', pole: '#2b2d5c',
+    sled: '#ffc23d', ranger: '#3d6b3a', rangerLo: '#284a27', alarm: '#e8434f'
+  };
   const slope = document.getElementById('slope'), action = document.getElementById('action');
-  const sx = slope.getContext('2d'), ax = action.getContext('2d');
-  const metersEl = document.getElementById('meters');
+  const bg = slope.getContext('2d'), fg = action.getContext('2d');
+  const metersEl = document.getElementById('meters'), mini = document.getElementById('mini'), startEl = document.getElementById('start');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 0, H = 0, dpr = 1;
+  let U = 3, GW = 0, GH = 0, ctx = bg;
 
-  // deterministic hash -> 0..1
-  const hash = (x, y, s = 0) => { let h = (x * 374761393 + y * 668265263 + s * 1442695041) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  function hash(x, y, s) {
+    let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul((s + 7) | 0, 982451653);
+    h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296;
+  }
+  function poly(color, pts) {
+    ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(pts[0], pts[1]);
+    for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]);
+    ctx.closePath(); ctx.fill();
+  }
 
-  // ski line through the world: slalom across the page
-  const amp = () => Math.min(W * 0.36, 320);
-  // phase chosen so the skier starts at the right edge, beside the text
-  const pathX = y => { const p = (y - H * 0.34) / 300 + Math.PI / 2; return W / 2 + amp() * Math.sin(p) + amp() * 0.12 * Math.sin(y / 97); };
-  const skierScreenY = () => Math.round(H * 0.34);
+  // ski line through the page, in game pixels; starts at the right edge beside the text
+  const skierY = () => Math.round(GH * 0.34);
+  const amp = () => Math.min(GW * 0.40, 80);
+  const pathX = y => GW / 2 + amp() * Math.sin((y - GH * 0.34) / 75 + Math.PI / 2) + amp() * 0.12 * Math.sin(y / 24);
+  const worldY = () => scrollY / U;
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    for (const c of [slope, action]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
-    sx.setTransform(dpr, 0, 0, dpr, 0, 0); ax.setTransform(dpr, 0, 0, dpr, 0, 0);
-    sx.imageSmoothingEnabled = ax.imageSmoothingEnabled = false;
+    U = innerWidth < 520 ? 3 : 4;
+    GW = Math.ceil(innerWidth / U); GH = Math.ceil(innerHeight / U);
+    for (const c of [slope, action]) { c.width = GW; c.height = GH; }
     drawSlope();
   }
 
-  // ---------- slope: low-poly snow, trees, ski track ----------
-  const G = 96, SHADES = ['#ece9f8', '#e2def3', '#f3f1fb', '#d6d1ee', '#ddd8f1', '#cbc5e8', '#f7f6fd'];
-  const pt = (i, j) => [i * G + (hash(i, j, 1) - 0.5) * G * 0.7, j * G + (hash(i, j, 2) - 0.5) * G * 0.7];
+  // ---------- snow (low-poly, lit like in the game) ----------
+  const SG = 22, L = (() => { const v = [-0.45, -0.55, 0.7]; const m = Math.hypot(...v); return v.map(c => c / m); })();
   function snow(oy) {
-    const j0 = Math.floor(oy / G) - 1, j1 = Math.ceil((oy + H) / G) + 1, i1 = Math.ceil(W / G) + 1;
-    for (let j = j0; j < j1; j++) for (let i = -1; i < i1; i++) {
-      const a = pt(i, j), b = pt(i + 1, j), c = pt(i, j + 1), d = pt(i + 1, j + 1);
-      const tris = hash(i, j, 3) > 0.5 ? [[a, b, d], [a, d, c]] : [[a, b, c], [b, d, c]];
-      tris.forEach((t, k) => {
-        sx.fillStyle = SHADES[Math.floor(hash(i, j, 4 + k) * SHADES.length)];
-        sx.beginPath(); sx.moveTo(t[0][0], t[0][1] - oy); sx.lineTo(t[1][0], t[1][1] - oy); sx.lineTo(t[2][0], t[2][1] - oy); sx.closePath(); sx.fill();
-      });
+    const i0 = -1, i1 = Math.ceil(GW / SG) + 1, j0 = Math.floor(oy / SG) - 1, j1 = Math.ceil((oy + GH) / SG) + 1;
+    const cols = i1 - i0 + 1, P = [];
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++)
+      P.push([i * SG + (hash(i, j, 1) - 0.5) * SG * 0.75, j * SG + (hash(i, j, 2) - 0.5) * SG * 0.75 - oy, hash(i, j, 3) * 8]);
+    ctx.lineWidth = 0.8; ctx.lineJoin = 'round';
+    const tri = (a, b, c) => {
+      const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+      let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      const d = (nx * L[0] + ny * L[1] + nz * L[2]) / (Math.hypot(nx, ny, nz) || 1);
+      const col = d > 0.79 ? C.snowHi : d > 0.71 ? C.snow : d > 0.62 ? C.snowMid : C.snowLo;
+      ctx.fillStyle = col; ctx.strokeStyle = col;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath(); ctx.fill(); ctx.stroke();
+    };
+    for (let j = 0; j < j1 - j0; j++) for (let i = 0; i < cols - 1; i++) {
+      const p00 = P[j * cols + i], p10 = P[j * cols + i + 1], p01 = P[(j + 1) * cols + i], p11 = P[(j + 1) * cols + i + 1];
+      tri(p00, p10, p01); tri(p10, p11, p01);
     }
-  }
-  const TREE = ['....W....', '...WGW...', '..DGGGD..', '...DGD...', '..WGGGW..', '.DGGGGGD.', '..DGGGD..', '.WGGGGGW.', 'DGGGGGGGD', '....T....', '....T....'];
-  const TCOL = { W: '#ffffff', G: '#2f7d50', D: '#1d5236', T: '#6b4a2e' };
-  function sprite(ctx, rows, cols, x, y, u) {
-    for (let r = 0; r < rows.length; r++) for (let c = 0; c < rows[r].length; c++) {
-      const ch = rows[r][c]; if (ch === '.' || !cols[ch]) continue;
-      ctx.fillStyle = cols[ch]; ctx.fillRect(Math.round(x + c * u), Math.round(y + r * u), Math.ceil(u), Math.ceil(u));
-    }
-  }
-  const cellSize = () => (W < 520 ? 105 : 140);
-  function trees(oy) {
-    const u = W < 520 ? 3 : 4;
-    const CELL = cellSize();
-    const j0 = Math.floor((oy - 80) / CELL), j1 = Math.ceil((oy + H + 80) / CELL);
-    const cols = Math.ceil(W / CELL) + 1;
-    for (let j = j0; j < j1; j++) for (let i = 0; i < cols; i++) {
-      if (j < 3 || hash(i, j, 9) > 0.55) continue;
-      const x = i * CELL + hash(i, j, 10) * CELL, y = j * CELL + hash(i, j, 11) * CELL;
-      if (Math.abs(x - pathX(y)) < 54) continue;                       // keep the ski line free
-      const s = u * (hash(i, j, 12) > 0.7 ? 1.4 : 1);
-      sx.fillStyle = 'rgba(120,110,180,.22)';                          // shadow
-      sx.beginPath(); sx.ellipse(x + 6 * s, y - oy + 10.5 * s, 6 * s, 1.8 * s, 0.2, 0, 7); sx.fill();
-      sprite(sx, TREE, TCOL, x - 4.5 * s, y - oy - 0.5 * s, s);
-    }
-  }
-  function track(oy, yEnd) {
-    const y0 = Math.max(skierScreenY(), oy - 20), y1 = Math.min(yEnd, oy + H + 20);
-    if (y1 <= y0) return;
-    sx.strokeStyle = 'rgba(150,140,200,.55)'; sx.lineWidth = 2.5; sx.lineCap = 'round';
-    for (const off of [-5, 5]) {
-      sx.beginPath();
-      for (let y = y0; y <= y1; y += 6) { const x = pathX(y) + off; y === y0 ? sx.moveTo(x, y - oy) : sx.lineTo(x, y - oy); }
-      sx.stroke();
-    }
-  }
-  function drawSlope() {
-    const oy = scrollY;
-    sx.fillStyle = '#e9e6f7'; sx.fillRect(0, 0, W, H);
-    snow(oy);
-    track(oy, oy + skierScreenY());
-    trees(oy);
   }
 
-  // ---------- action layer: skier, spray, flakes ----------
-  const SKIER = ['...YYY...', '..YYYYY..', '..CCCCC..', '...SSS...', '.RRRRRRR.', 'GRRRrRRRG', 'G.RRrRR.G', 'G.NNNNN.G', 'G.NN.NN.G', '..NN.NN..', '..OO.OO..', '..OO.OO..', '..OO.OO..'];
-  const SCOL = { Y: '#ffc23d', C: '#3fd0d4', S: '#f2b48a', R: '#e0434f', r: '#b5303c', N: '#2a2550', G: '#8a86a8', O: '#ff8a3d' };
-  const WARDEN = ['..BBBBB..', '.BBBBBBB.', '...SSS...', '...SSS...', '.EEEEEEE.', 'GEEEyEEEG', 'G.EEyEE.G', 'G.KKKKK.G', 'G.KK.KK.G', '..KK.KK..', '..WW.WW..', '..WW.WW..', '..WW.WW..'];
-  const WCOL = { B: '#6b4a2e', S: '#f2b48a', E: '#3f8f4f', y: '#ffc23d', K: '#2a2550', G: '#8a86a8', W: '#d0d4e0' };
-  const drawSprite = (rows, cols, x, y, lean, u) => drawRows(rows, cols, x, y, lean, u);
-  function drawSkier(x, y, lean, u) { drawRows(SKIER, SCOL, x, y, lean, u); }
-  function drawRows(ROWS, COLS, x, y, lean, u) {
-    // lower body shears with the lean, so the skis point into the turn
-    for (let r = 0; r < ROWS.length; r++) {
-      const shift = r >= 8 ? Math.round(lean * (r - 7) * 0.6) : (r < 4 ? -Math.round(lean * 0.6) : 0);
-      for (let c = 0; c < ROWS[r].length; c++) {
-        const ch = ROWS[r][c]; if (ch === '.') continue;
-        ax.fillStyle = COLS[ch]; ax.fillRect(Math.round(x + (c - 4.5 + shift) * u), Math.round(y + (r - 12) * u), u, u);
-      }
+  // ---------- trees ----------
+  const shadowTree = (x, y, s) => poly(C.shadow, [x - 3 * s, y, x + 3 * s, y + 1, x + 16 * s, y + 7 * s, x + 10 * s, y + 8 * s]);
+  function drawTree(x, y, s, v) {
+    ctx.fillStyle = C.trunk; ctx.fillRect(Math.round(x - 1), Math.round(y - 3 * s), 2, Math.ceil(3 * s) + 1);
+    const Ht = 21 * s, Wt = 7.5 * s, snowy = v > 0.45;
+    for (let i = 0; i < 3; i++) {
+      const tb = y - 3 * s - i * Ht * 0.25, tt = tb - Ht * 0.42, w = Wt * (1 - i * 0.25), cb = tb + 1.6 * s;
+      poly(C.pineMid, [x, tt, x - w, tb, x, cb]);
+      poly(C.pineLo, [x, tt, x, cb, x + w, tb]);
+      poly(C.pineHi, [x, tt, x - w * 0.55, tb - (tb - tt) * 0.45, x - w * 0.15, tb - (tb - tt) * 0.35]);
+      const k = snowy ? 0.5 : 0.32;
+      poly(C.snowHi, [x, tt, x - w * k, tt + (tb - tt) * k, x, tt + (cb - tt) * k * 0.8]);
+      poly(C.snowLo, [x, tt, x, tt + (cb - tt) * k * 0.8, x + w * k * 0.8, tt + (tb - tt) * k * 0.9]);
+      if (snowy) poly(C.snow, [x - w, tb, x - w * 0.55, tb - 1.2 * s, x - w * 0.35, tb + 0.5 * s]);
     }
   }
-  let parts = [], flakes = [], lastY = scrollY, lastT = performance.now(), speed = 0;
-  for (let i = 0; i < 40; i++) flakes.push({ x: Math.random(), y: Math.random(), v: 0.3 + Math.random() * 0.7, p: Math.random() * 6 });
+  const CELL = 34;
+  function treeList(oy) {
+    const out = [], j0 = Math.floor((oy - 30) / CELL), j1 = Math.ceil((oy + GH + 30) / CELL), cols = Math.ceil(GW / CELL) + 1;
+    for (let j = j0; j <= j1; j++) for (let i = 0; i < cols; i++) {
+      if (j < 4 || hash(i, j, 9) > 0.5) continue;
+      const x = i * CELL + hash(i, j, 10) * CELL, y = j * CELL + hash(i, j, 11) * CELL;
+      if (Math.abs(x - pathX(y)) < 16) continue;                  // keep the ski line free
+      out.push({ x: Math.round(x), y: Math.round(y - oy), s: 0.8 + hash(i, j, 12) * 0.5, v: hash(i, j, 13) });
+    }
+    return out.sort((a, b) => a.y - b.y);
+  }
+
+  // ---------- ski track (groove plus two ski lines, like the game's trail) ----------
+  function track(oy) {
+    const y0 = Math.max(skierY(), oy - 10), y1 = Math.min(oy + skierY(), oy + GH + 10);
+    if (y1 <= y0) return;
+    const path = off => {
+      ctx.beginPath();
+      for (let y = y0; y <= y1; y += 2) {
+        const x = pathX(y), a = Math.atan2(pathX(y + 1) - pathX(y - 1), 2);
+        const px = x + Math.cos(a) * off, py = y - oy - Math.sin(a) * off;
+        y === y0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+    };
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.strokeStyle = C.groove; ctx.lineWidth = 6; path(0); ctx.stroke();
+    ctx.strokeStyle = C.track; ctx.lineWidth = 1; for (const off of [-1.6, 1.6]) { path(off); ctx.stroke(); }
+  }
+
+  function drawSlope() {
+    ctx = bg; const oy = worldY();
+    bg.fillStyle = C.snow; bg.fillRect(0, 0, GW, GH);
+    snow(oy); track(oy);
+    const trees = treeList(oy);
+    for (const t of trees) shadowTree(t.x, t.y, t.s);
+    for (const t of trees) drawTree(t.x, t.y, t.s, t.v);
+  }
+
+  // ---------- skier and warden (from the game) ----------
+  function drawSkier(x, y, a, turn) {
+    x = Math.round(x); y = Math.round(y);
+    poly(C.shadow, [x - 3, y + 1, x + 4, y, x + 12, y + 5, x + 6, y + 6]);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-a);
+    ctx.fillStyle = C.ski; ctx.fillRect(-2.6, -6, 1.6, 12); ctx.fillRect(1, -6, 1.6, 12);
+    poly(C.snowHi, [-4.5, 3, -2, 5, 0, 8.5, 2, 5, 4.5, 3, 0, 6]);
+    ctx.restore();
+    const c = 0.94, lx = Math.sin(a) * 1.6 + turn * 2, hy = v => y - v * c;
+    poly(C.pants, [x - 3, y, x - 0.3, y, x + lx * 0.4, hy(6), x - 2.6 + lx * 0.4, hy(6)]);
+    poly(C.pantsLo, [x + 0.3, y, x + 3, y, x + 2.6 + lx * 0.4, hy(6), x + lx * 0.4, hy(6)]);
+    ctx.strokeStyle = C.pole; ctx.lineWidth = 1; ctx.beginPath();
+    ctx.moveTo(x - 4 + lx * 0.8, hy(9.5)); ctx.lineTo(x - 6.5 - Math.sin(a) * 2, y + 1.5);
+    ctx.moveTo(x + 4 + lx * 0.8, hy(9.5)); ctx.lineTo(x + 6.5 - Math.sin(a) * 2, y + 1.5); ctx.stroke();
+    poly(C.jacket, [x - 3.2 + lx * 0.4, hy(6), x + lx * 0.5, hy(6), x + lx * 0.85, hy(12), x - 3.8 + lx * 0.85, hy(11.4)]);
+    poly(C.jacketLo, [x + lx * 0.5, hy(6), x + 3.2 + lx * 0.4, hy(6), x + 3.8 + lx * 0.85, hy(11.4), x + lx * 0.85, hy(12)]);
+    poly(C.jacket, [x - 3.8 + lx * 0.85, hy(11.4), x - 5 + lx * 0.8, hy(9), x - 3.6 + lx * 0.8, hy(8.6)]);
+    poly(C.jacketLo, [x + 3.8 + lx * 0.85, hy(11.4), x + 5 + lx * 0.8, hy(9), x + 3.6 + lx * 0.8, hy(8.6)]);
+    const hx = Math.round(x + lx), hyy = Math.round(hy(12));
+    ctx.fillStyle = C.skin; ctx.fillRect(hx - 2, hyy - 2, 4, 2);
+    ctx.fillStyle = C.goggle; ctx.fillRect(hx - 2, hyy - 3, 4, 1);
+    ctx.fillStyle = C.beanie; ctx.fillRect(hx - 2, hyy - 5, 4, 2);
+    ctx.fillStyle = C.snowHi; ctx.fillRect(hx - 1, hyy - 6, 2, 1);
+    const sub = 1.9;   // skier sits in the powder
+    poly(C.snowHi, [x - 5.5, y + 1.5, x - 4, y - sub * 0.6, x - 1, y - sub, x + 2, y - sub * 0.8, x + 5.5, y + 0.5, x + 4, y + 2.5, x - 3, y + 2.5]);
+    poly(C.snowMid, [x + 2, y - sub * 0.8, x + 5.5, y + 0.5, x + 4, y + 2.5, x + 1.5, y + 1]);
+  }
+  function drawRanger(x, y, a, alarm) {
+    x = Math.round(x); y = Math.round(y);
+    poly(C.shadow, [x - 3, y + 1, x + 4, y, x + 12, y + 5, x + 6, y + 6]);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-a);
+    ctx.fillStyle = C.rangerLo; ctx.fillRect(-2.6, -6, 1.6, 12); ctx.fillRect(1, -6, 1.6, 12);
+    ctx.restore();
+    const lx = Math.sin(a) * 1.6;
+    poly(C.pantsLo, [x - 3, y, x + 3, y, x + 2.6 + lx * 0.4, y - 6, x - 2.6 + lx * 0.4, y - 6]);
+    ctx.strokeStyle = C.pole; ctx.lineWidth = 1; ctx.beginPath();
+    ctx.moveTo(x - 4 + lx, y - 9); ctx.lineTo(x - 6.5, y + 1.5);
+    ctx.moveTo(x + 4 + lx, y - 9); ctx.lineTo(x + 6.5, y + 1.5); ctx.stroke();
+    poly(C.ranger, [x - 3.4 + lx * 0.4, y - 6, x + 3.4 + lx * 0.4, y - 6, x + 3.8 + lx, y - 11.5, x - 3.8 + lx, y - 11.5]);
+    poly(C.rangerLo, [x + lx * 0.5, y - 6, x + 3.4 + lx * 0.4, y - 6, x + 3.8 + lx, y - 11.5, x + lx, y - 11.5]);
+    ctx.fillStyle = C.sled; ctx.fillRect(Math.round(x - 3.5 + lx * 0.7), y - 9, 7, 1);
+    const hx = Math.round(x + lx);
+    ctx.fillStyle = C.skin; ctx.fillRect(hx - 2, y - 14, 4, 2);
+    ctx.fillStyle = C.rangerLo; ctx.fillRect(hx - 3, y - 15, 6, 1); ctx.fillRect(hx - 2, y - 17, 4, 2);
+    if (alarm) { ctx.fillStyle = C.alarm; ctx.fillRect(hx - 1, y - 24, 2, 4); ctx.fillRect(hx - 1, y - 19, 2, 1); }
+  }
+
+  // ---------- animation ----------
+  let parts = [], flakes = [], lastY = scrollY, lastT = performance.now(), turn = 0;
+  for (let i = 0; i < 26; i++) flakes.push({ x: Math.random(), y: Math.random(), v: 0.5 + Math.random(), p: Math.random() * 6 });
 
   function frame(t) {
     const dt = Math.min(0.05, Math.max(0, (t - lastT) / 1000)); lastT = t;
-    const oy = scrollY, dy = oy - lastY; lastY = oy;
-    speed += (Math.abs(dy) - speed) * 0.2;
-    // counter runs from 0 m at the start to about 1000 m at the finish line
-    const maxY = Math.max(1, document.documentElement.scrollHeight - H);
-    metersEl.textContent = Math.max(0, Math.round(oy / maxY * 1000));
+    const dy = scrollY - lastY; lastY = scrollY;
     if (dy !== 0) drawSlope();
+    const maxY = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    metersEl.textContent = Math.max(0, Math.round(scrollY / maxY * 1000));
+    mini.classList.toggle('on', startEl.getBoundingClientRect().bottom < 0);
 
-    ax.clearRect(0, 0, W, H);
-    const sy = skierScreenY(), wy = oy + sy, x = pathX(wy);
-    const slopeDx = pathX(wy + 4) - pathX(wy - 4);
-    const lean = Math.max(-3, Math.min(3, slopeDx * 0.9));
-    const u = W < 520 ? 3 : 4;
+    ctx = fg; fg.clearRect(0, 0, GW, GH);
+    const oy = worldY(), sy = skierY(), wy = oy + sy, x = pathX(wy);
+    const a = Math.atan2(pathX(wy + 1) - pathX(wy - 1), 2);
+    turn += ((dy > 0 ? Math.sign(Math.sin(a)) * 0.25 : 0) - turn) * 0.15;
 
-    // spray while moving downhill
-    if (dy > 0) {
-      const n = Math.min(10, Math.ceil(dy / 3));
-      for (let i = 0; i < n; i++) parts.push({ x: x + (Math.random() - 0.5) * 18, y: wy + (Math.random() - 0.3) * 6,
-        vx: -Math.sign(slopeDx || 1) * (30 + Math.random() * 70), vy: -20 - Math.random() * 50, life: 0.5 + Math.random() * 0.4, s: 2 + Math.random() * 3 });
+    if (dy > 0) {   // powder spray while riding down
+      const n = Math.min(6, Math.ceil(dy / 6));
+      for (let i = 0; i < n; i++) parts.push({ x: x + (Math.random() - 0.5) * 8, y: wy + 1, vx: -Math.sign(a || 1) * (8 + Math.random() * 22), vy: -6 - Math.random() * 14, life: 0.45 + Math.random() * 0.35 });
     }
     parts = parts.filter(p => (p.life -= dt) > 0);
     for (const p of parts) {
-      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 120 * dt;
-      ax.fillStyle = `rgba(255,255,255,${Math.min(1, p.life * 2)})`; ax.fillRect(Math.round(p.x), Math.round(p.y - oy), p.s, p.s);
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 40 * dt;
+      fg.fillStyle = p.life > 0.25 ? C.snowHi : C.snow; fg.fillRect(Math.round(p.x), Math.round(p.y - oy), 1, 1);
     }
-    // skier shadow + sprite
-    ax.fillStyle = 'rgba(110,100,170,.28)'; ax.beginPath(); ax.ellipse(x + 4, sy + 2, 4.5 * u, 1.4 * u, 0, 0, 7); ax.fill();
-    drawSkier(x, sy, lean, u);
 
-    // the game warden chases the skier through the section about wildlife zones
+    // the warden chases the skier through the wildlife-zone section
     const zone = document.getElementById('wild').getBoundingClientRect();
-    if (zone.top < sy + 40 && zone.bottom > sy - 260) {
-      const wy2 = wy - 120 + Math.sin(t / 260) * 8, wx = pathX(wy2);
-      const wl = Math.max(-3, Math.min(3, (pathX(wy2 + 4) - pathX(wy2 - 4)) * 0.9));
-      ax.fillStyle = 'rgba(110,100,170,.28)'; ax.beginPath(); ax.ellipse(wx + 4, wy2 - oy + 2, 4.5 * u, 1.4 * u, 0, 0, 7); ax.fill();
-      drawSprite(WARDEN, WCOL, wx, wy2 - oy, wl, u);
-      if (Math.sin(t / 180) > 0) { ax.fillStyle = '#ffc23d'; ax.font = `700 ${4 * u}px Silkscreen, monospace`; ax.fillText('!', wx + 5 * u, wy2 - oy - 12 * u); }
+    if (zone.top < innerHeight * 0.34 + 120 && zone.bottom > innerHeight * 0.34 - 300) {
+      const ry = wy - 34 + Math.sin(t / 300) * 2, rx = pathX(ry), ra = Math.atan2(pathX(ry + 1) - pathX(ry - 1), 2);
+      drawRanger(rx, ry - oy, ra, (t / 160 | 0) % 2 === 0);
     }
+    drawSkier(x, sy, a, turn);
 
-    // falling snow
-    ax.fillStyle = 'rgba(255,255,255,.9)';
+    fg.fillStyle = C.snowHi;
     for (const f of flakes) {
-      f.y += (f.v * 0.04 + speed * 0.0006) * dt * 10; f.p += dt;
+      f.y += f.v * 0.03 * dt * 2; f.p += dt;
       if (f.y > 1) { f.y -= 1; f.x = Math.random(); }
-      ax.fillRect(Math.round(f.x * W + Math.sin(f.p) * 6), Math.round(f.y * H), 3, 3);
+      fg.fillRect(Math.round(f.x * GW + Math.sin(f.p) * 2), Math.round(f.y * GH), 1, 1);
     }
     if (!still) requestAnimationFrame(frame);
   }
 
   // distance signs show the meters at which the skier passes them
   function labelSigns() {
-    const maxY = Math.max(1, document.documentElement.scrollHeight - H);
+    const maxY = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     document.querySelectorAll('.sign[data-m]').forEach(el => {
-      const top = el.getBoundingClientRect().top + scrollY - skierScreenY();
+      const top = el.getBoundingClientRect().top + scrollY - innerHeight * 0.34;
       el.textContent = Math.max(0, Math.round(top / maxY * 100) * 10) + ' M';
     });
   }
   addEventListener('resize', () => { resize(); labelSigns(); });
-  resize(); labelSigns();
   addEventListener('load', labelSigns);
-  if (still) {
-    addEventListener('scroll', () => { drawSlope(); frame(performance.now()); }, { passive: true });
-    frame(performance.now());
-  } else requestAnimationFrame(frame);
+  resize(); labelSigns();
+  if (still) { addEventListener('scroll', () => { drawSlope(); frame(performance.now()); }, { passive: true }); frame(performance.now()); }
+  else requestAnimationFrame(frame);
 })();
 </script>
 </body>
