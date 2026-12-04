@@ -4,38 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tiefschnee – Support</title>
+<title>Tiefschnee – Retro-Skispiel fürs iPhone</title>
+<meta name="description" content="Wedle durch frischen Pulver, spring über Wechten und lass dich nicht vom Wildhüter erwischen. Gratis im App Store.">
+<meta property="og:title" content="Tiefschnee – Freeride durch frischen Pulver">
+<meta property="og:description" content="Retro-Skispiel aus dem Simmental. Gratis im App Store.">
+<meta property="og:image" content="https://www.baustelle-buero.ch/tiefschnee/img/og.jpg">
+<meta property="og:url" content="https://www.baustelle-buero.ch/tiefschnee/">
+<meta property="og:type" content="website">
+<meta name="apple-itunes-app" content="app-id=6825474063">
 <style>
-  body { margin: 0; background: #1b1838; color: #e8e6f5; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
-  h1 { font-size: 28px; margin: 0 0 16px; letter-spacing: .02em; }
-  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: #9fd3ff; margin: 28px 0 6px; }
+  @font-face { font-family: 'Silkscreen'; font-weight: 700; font-display: swap; src: url(fonts/Silkscreen-700.woff2) format('woff2'); }
+  @font-face { font-family: 'Silkscreen'; font-weight: 400; font-display: swap; src: url(fonts/Silkscreen-400.woff2) format('woff2'); }
+  :root { --bg: #1b1838; --panel: #25214a; --line: #3a3566; --text: #f4f1ff; --muted: #b9b4d9; --sun: #ffc23d; --ice: #9fd3ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--ice); }
+  .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end;
+          background: url(img/hero.jpg) 58% 35% / cover no-repeat; image-rendering: pixelated; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(27,24,56,0) 35%, rgba(27,24,56,.85) 75%, var(--bg)); }
+  .hero-in { position: relative; z-index: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 0 20px 36px; }
+  h1 { font-family: 'Silkscreen', monospace; font-weight: 700; font-size: clamp(44px, 11vw, 84px); line-height: 1; margin: 0 0 10px; letter-spacing: .02em; text-shadow: 0 4px 0 #0e0c22; }
+  .tag { font-size: 20px; margin: 0 0 24px; color: var(--text); }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-block; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 18px; text-decoration: none;
+         background: var(--sun); color: var(--bg); padding: 16px 22px; border-radius: 4px; box-shadow: 0 4px 0 #b9851d; }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b9851d; }
+  .soon { font-size: 15px; color: var(--muted); }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 20px 48px; }
+  h2 { font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 18px; letter-spacing: .06em; color: var(--ice); margin: 40px 0 12px; }
+  .feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .feat div { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .feat b { display: block; margin-bottom: 4px; }
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+  .shots img { width: 220px; height: auto; border-radius: 10px; border: 1px solid var(--line); scroll-snap-align: start; flex: none; }
   p { margin: 0 0 10px; }
-  a { color: #9fd3ff; }
-  hr { border: 0; border-top: 1px solid #3a3566; margin: 40px 0 28px; }
+  .small { font-size: 15px; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 20px; font-size: 14px; color: var(--muted); }
+  .en { border-top: 1px solid var(--line); margin-top: 40px; }
 </style>
 </head>
 <body>
+<header class="hero">
+  <div class="hero-in">
+    <h1>Tiefschnee</h1>
+    <p class="tag">Wedle durch frischen Pulver, spring über Wechten und lass dich nicht vom Wildhüter erwischen.</p>
+    <div class="btns">
+      <a class="btn" href="https://apps.apple.com/ch/app/tiefschnee/id6825474063">Gratis im App Store</a>
+      <span class="soon">Android: bald in Google Play</span>
+    </div>
+  </div>
+</header>
+
 <main>
-  <section lang="de">
-    <h1>Tiefschnee – Support</h1>
-    <p>Fragen, Fehler oder Ideen zum Spiel? Schreib mir: <a href="mailto:developer@baustelle-buero.ch">developer@baustelle-buero.ch</a></p>
-    <h2>Käufe wiederherstellen</h2>
-    <p>Neues Gerät oder App neu installiert? Im Spiel unter «Einstellungen» auf «Käufe wiederherstellen» tippen. Melde dich mit derselben Apple-ID bzw. demselben Google-Konto an wie beim Kauf.</p>
-    <h2>Werbung</h2>
-    <p>Deine Einwilligung zu personalisierter Werbung änderst du im Spiel unter «Werbe-Einwilligung ändern». Mit «Werbung entfernen» oder «Premium» verschwindet die Werbung ganz.</p>
-    <p><a href="datenschutz.html">Datenschutz</a></p>
+  <h2>Das Spiel</h2>
+  <div class="feat">
+    <div><b>Schwimmen statt lenken</b>Du steuerst mit Gewichtsverlagerung. Im Tiefschnee zählt Gefühl mehr als Tempo.</div>
+    <div><b>Wechten, Lawinen, Wildhüter</b>Spring über Schneekanten, weich Lawinen aus und meide die Wildruhezonen.</div>
+    <div><b>Fünf Fahrer</b>Vom Pistenrowdy bis zur Pulverfee auf dem Snowboard, jeder fährt sich anders.</div>
+  </div>
+
+  <h2>Bilder</h2>
+  <div class="shots">
+    <img src="img/kristall.jpg" alt="Skifahrer im Tiefschnee mit Kristall" loading="lazy">
+    <img src="img/wald.jpg" alt="Skifahrer zwischen Tannen" loading="lazy">
+    <img src="img/erwischt.jpg" alt="Spielende: vom Wildhüter erwischt" loading="lazy">
+  </div>
+  <p class="small">Gratis mit Werbung. Mit einem einmaligen Kauf entfernst du die Werbung oder schaltest alle Fahrer frei. Gemacht im Simmental, Berner Oberland.</p>
+
+  <h2>Hilfe</h2>
+  <p>Fragen, Fehler oder Ideen? Schreib mir: <a href="mailto:developer@baustelle-buero.ch">developer@baustelle-buero.ch</a></p>
+  <p><b>Käufe wiederherstellen:</b> Neues Gerät oder App neu installiert? Im Spiel unter «Einstellungen» auf «Käufe wiederherstellen» tippen. Melde dich mit derselben Apple-ID bzw. demselben Google-Konto an wie beim Kauf.</p>
+  <p><b>Werbung:</b> Deine Einwilligung zu personalisierter Werbung änderst du im Spiel unter «Werbe-Einwilligung ändern». Mit «Werbung entfernen» oder «Premium» verschwindet die Werbung ganz.</p>
+
+  <section class="en" lang="en">
+    <h2>English</h2>
+    <p>Tiefschnee is a retro ski game: carve through fresh powder, jump off cornices and don’t let the game warden catch you. <a href="https://apps.apple.com/app/tiefschnee/id6825474063">Free on the App Store</a>, Android coming soon.</p>
+    <p>Questions or bugs: <a href="mailto:developer@baustelle-buero.ch">developer@baustelle-buero.ch</a>. To restore purchases, open “Settings” in the game and tap “Restore purchases”. You can change your ad consent in the game under “Ad consent settings”.</p>
   </section>
-  <hr>
-  <section lang="en">
-    <h1>Tiefschnee – Support</h1>
-    <p>Questions, bugs or ideas? Write to: <a href="mailto:developer@baustelle-buero.ch">developer@baustelle-buero.ch</a></p>
-    <h2>Restore purchases</h2>
-    <p>New device or reinstalled the app? In the game, open “Settings” and tap “Restore purchases”. Use the same Apple ID or Google account as for the purchase.</p>
-    <h2>Ads</h2>
-    <p>You can change your consent to personalised ads in the game under “Ad consent settings”. “Remove ads” or “Premium” removes all ads.</p>
-    <p><a href="datenschutz.html#en">Privacy</a></p>
-  </section>
+
+  <footer>
+    <p><a href="datenschutz.html">Datenschutz / Privacy</a></p>
+    <p>Florian Buchs, Karl Haueter-Strasse 5, 3770 Zweisimmen, Schweiz · <a href="mailto:developer@baustelle-buero.ch">developer@baustelle-buero.ch</a></p>
+  </footer>
 </main>
 </body>
 </html>
