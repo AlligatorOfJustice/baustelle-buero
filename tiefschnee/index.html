@@ -15,77 +15,294 @@
 <style>
   @font-face { font-family: 'Silkscreen'; font-weight: 700; font-display: swap; src: url(fonts/Silkscreen-700.woff2) format('woff2'); }
   @font-face { font-family: 'Silkscreen'; font-weight: 400; font-display: swap; src: url(fonts/Silkscreen-400.woff2) format('woff2'); }
-  :root { --bg: #1b1838; --panel: #25214a; --line: #3a3566; --text: #f4f1ff; --muted: #b9b4d9; --sun: #ffc23d; --ice: #9fd3ff; }
+  :root { --navy: #1b1838; --ink: #0e0c22; --text: #f4f1ff; --muted: #c9c4ea; --sun: #ffc23d; --ice: #9fd3ff; --snow: #e9e6f7; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  html, body { margin: 0; }
+  body { background: var(--snow); color: var(--text); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden; }
   a { color: var(--ice); }
-  .hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end;
-          background: url(img/hero.jpg) 58% 35% / cover no-repeat; image-rendering: pixelated; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(27,24,56,0) 35%, rgba(27,24,56,.85) 75%, var(--bg)); }
-  .hero-in { position: relative; z-index: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 0 20px 36px; }
-  h1 { font-family: 'Silkscreen', monospace; font-weight: 700; font-size: clamp(44px, 11vw, 84px); line-height: 1; margin: 0 0 10px; letter-spacing: .02em; text-shadow: 0 4px 0 #0e0c22; }
-  .tag { font-size: 20px; margin: 0 0 24px; color: var(--text); }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .btn { display: inline-block; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 18px; text-decoration: none;
-         background: var(--sun); color: var(--bg); padding: 16px 22px; border-radius: 4px; box-shadow: 0 4px 0 #b9851d; }
-  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b9851d; }
-  .soon { font-size: 15px; color: var(--muted); }
-  main { max-width: 760px; margin: 0 auto; padding: 8px 20px 48px; }
-  h2 { font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 18px; letter-spacing: .06em; color: var(--ice); margin: 40px 0 12px; }
-  .feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-  .feat div { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
-  .feat b { display: block; margin-bottom: 4px; }
-  .shots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
-  .shots img { width: 220px; height: auto; border-radius: 10px; border: 1px solid var(--line); scroll-snap-align: start; flex: none; }
-  p { margin: 0 0 10px; }
+  canvas.layer { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; }
+  #slope { z-index: 0; }
+  #action { z-index: 3; }
+  .pix { font-family: 'Silkscreen', monospace; font-weight: 700; letter-spacing: .04em; }
+
+  .hud { position: fixed; top: 12px; right: 12px; z-index: 4; background: var(--navy); color: var(--text);
+         border: 3px solid var(--ink); padding: 6px 10px; font-size: 16px; box-shadow: 4px 4px 0 rgba(14,12,34,.35); }
+  .hud b { color: var(--sun); }
+
+  main { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding: 0 18px; }
+  .start { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; padding: 60px 0 40px; }
+  h1 { font-family: 'Silkscreen', monospace; font-weight: 700; color: #fff; font-size: clamp(32px, 10.4vw, 104px); white-space: nowrap; line-height: .95; margin: 0 0 18px;
+       text-shadow: 0 5px 0 var(--navy); letter-spacing: .02em; }
+  .card { background: rgba(27,24,56,.94); border: 3px solid var(--ink); box-shadow: 7px 7px 0 rgba(14,12,34,.28); padding: 18px 20px; margin: 0 0 28px; }
+  .card p { margin: 0 0 10px; } .card p:last-child { margin-bottom: 0; }
+  .lead { font-size: 19px; }
+  .btn { display: inline-block; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 19px; text-decoration: none; letter-spacing: .03em;
+         background: var(--sun); color: var(--navy); padding: 16px 22px; border: 3px solid var(--ink); box-shadow: 0 5px 0 #9c6c10; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #9c6c10; }
+  .soon { display: block; margin-top: 12px; font-size: 15px; color: var(--muted); }
+  .hint { font-family: 'Silkscreen', monospace; color: var(--navy); font-size: 14px; margin-top: 26px; text-align: center; animation: bob 1.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(6px); } }
+
+  h2 { font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 20px; color: var(--sun); margin: 0 0 10px; letter-spacing: .05em; }
+  .gap { height: 34vh; }
+  .sign { display: inline-block; background: var(--sun); color: var(--navy); border: 3px solid var(--ink); padding: 4px 10px; font-size: 13px; margin-bottom: 10px; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x mandatory; }
+  .shots img { width: 200px; height: auto; border: 3px solid var(--ink); box-shadow: 5px 5px 0 rgba(14,12,34,.3); scroll-snap-align: start; flex: none; }
   .small { font-size: 15px; color: var(--muted); }
-  footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 20px; font-size: 14px; color: var(--muted); }
-  .en { border-top: 1px solid var(--line); margin-top: 40px; }
+
+  .finish { margin-top: 18vh; padding-bottom: 40px; text-align: center; }
+  .flag { height: 30px; border: 3px solid var(--ink); margin-bottom: 0;
+          background: repeating-conic-gradient(var(--navy) 0 25%, #fff 0 50%) 0 0 / 30px 30px; }
+  .finish .card { border-top: none; }
+  .finish h2 { font-size: 34px; color: #fff; margin: 8px 0 6px; }
+  .en { margin-top: 10px; }
+  footer { position: relative; z-index: 2; max-width: 720px; margin: 0 auto 40px; padding: 0 18px; }
+  footer .card { font-size: 14px; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="hero-in">
+<canvas id="slope" class="layer" aria-hidden="true"></canvas>
+<canvas id="action" class="layer" aria-hidden="true"></canvas>
+<div class="hud pix" aria-hidden="true"><b id="meters">0</b> M</div>
+
+<main>
+  <section class="start">
     <h1>Tiefschnee</h1>
-    <p class="tag">Wedle durch frischen Pulver, spring über Wechten und lass dich nicht vom Wildhüter erwischen.</p>
-    <div class="btns">
+    <div class="card">
+      <p class="lead">Wedle durch frischen Pulver, spring über Wechten und lass dich nicht vom Wildhüter erwischen.</p>
       <a class="btn" href="https://apps.apple.com/ch/app/tiefschnee/id6825474063">Gratis im App Store</a>
       <span class="soon">Android: bald in Google Play</span>
     </div>
-  </div>
-</header>
-
-<main>
-  <h2>Das Spiel</h2>
-  <div class="feat">
-    <div><b>Schwimmen statt lenken</b>Du steuerst mit Gewichtsverlagerung. Im Tiefschnee zählt Gefühl mehr als Tempo.</div>
-    <div><b>Wechten, Lawinen, Wildhüter</b>Spring über Schneekanten, weich Lawinen aus und meide die Wildruhezonen.</div>
-    <div><b>Fünf Fahrer</b>Vom Pistenrowdy bis zur Pulverfee auf dem Snowboard, jeder fährt sich anders.</div>
-  </div>
-
-  <h2>Bilder</h2>
-  <div class="shots">
-    <img src="img/kristall.jpg" alt="Skifahrer im Tiefschnee mit Kristall" loading="lazy">
-    <img src="img/wald.jpg" alt="Skifahrer zwischen Tannen" loading="lazy">
-    <img src="img/erwischt.jpg" alt="Spielende: vom Wildhüter erwischt" loading="lazy">
-  </div>
-  <p class="small">Gratis mit Werbung. Mit einem einmaligen Kauf entfernst du die Werbung oder schaltest alle Fahrer frei. Gemacht im Simmental, Berner Oberland.</p>
-
-  <h2>Hilfe</h2>
-  <p>Fragen, Fehler oder Ideen? Schreib mir: <a href="mailto:developer@baustelle-buero.ch">developer@baustelle-buero.ch</a></p>
-  <p><b>Käufe wiederherstellen:</b> Neues Gerät oder App neu installiert? Im Spiel unter «Einstellungen» auf «Käufe wiederherstellen» tippen. Melde dich mit derselben Apple-ID bzw. demselben Google-Konto an wie beim Kauf.</p>
-  <p><b>Werbung:</b> Deine Einwilligung zu personalisierter Werbung änderst du im Spiel unter «Werbe-Einwilligung ändern». Mit «Werbung entfernen» oder «Premium» verschwindet die Werbung ganz.</p>
-
-  <section class="en" lang="en">
-    <h2>English</h2>
-    <p>Tiefschnee is a retro ski game: carve through fresh powder, jump off cornices and don’t let the game warden catch you. <a href="https://apps.apple.com/app/tiefschnee/id6825474063">Free on the App Store</a>, Android coming soon.</p>
-    <p>Questions or bugs: <a href="mailto:developer@baustelle-buero.ch">developer@baustelle-buero.ch</a>. To restore purchases, open “Settings” in the game and tap “Restore purchases”. You can change your ad consent in the game under “Ad consent settings”.</p>
+    <div class="hint">Scroll und fahr los ↓</div>
   </section>
 
-  <footer>
-    <p><a href="datenschutz.html">Datenschutz / Privacy</a></p>
-    <p>Florian Buchs, Karl Haueter-Strasse 5, 3770 Zweisimmen, Schweiz · <a href="mailto:developer@baustelle-buero.ch">developer@baustelle-buero.ch</a></p>
-  </footer>
+  <div class="gap"></div>
+  <section class="card">
+    <span class="sign pix" data-m>200 M</span>
+    <h2>Schwimmen statt lenken</h2>
+    <p>Du steuerst mit Gewichtsverlagerung: linke oder rechte Bildschirmhälfte halten, beide für die Hocke. Im Tiefschnee zählt Gefühl mehr als Tempo. Alle 200 Meter wird der Wald dichter.</p>
+  </section>
+
+  <div class="gap"></div>
+  <section class="card" id="wild">
+    <span class="sign pix" data-m>400 M</span>
+    <h2>Wechten, Lawinen, Wildhüter</h2>
+    <p>Spring über Schneekanten, aber pass auf, sie können eine Lawine auslösen. Wer durch eine Wildruhezone fährt, hat zehn Sekunden lang den Wildhüter im Nacken. Ein Kristall macht dich für sechs Sekunden zum Pulvergeist, der durch die Bäume gleitet.</p>
+  </section>
+
+  <div class="gap"></div>
+  <section class="card">
+    <span class="sign pix" data-m>600 M</span>
+    <h2>Fünf Fahrer</h2>
+    <p>Rot und Blau sind von Anfang an dabei. Pistenrowdy, Pulverfee auf dem Snowboard und Bergführer Ueli schaltest du mit besonderen Leistungen frei. Jeder fährt sich anders.</p>
+  </section>
+
+  <div class="gap"></div>
+  <section>
+    <div class="card" style="margin-bottom:14px"><span class="sign pix" data-m>800 M</span><h2>So sieht's aus</h2></div>
+    <div class="shots">
+      <img src="img/kristall.jpg" alt="Skifahrer im Tiefschnee mit Kristall" loading="lazy">
+      <img src="img/wald.jpg" alt="Skifahrer zwischen Tannen" loading="lazy">
+      <img src="img/erwischt.jpg" alt="Spielende: vom Wildhüter erwischt" loading="lazy">
+    </div>
+  </section>
+
+  <div class="gap"></div>
+  <section class="card">
+    <span class="sign pix">Hütte</span>
+    <h2>Hilfe</h2>
+    <p>Fragen, Fehler oder Ideen? Schreib mir: <a href="mailto:developer@baustelle-buero.ch">developer@baustelle-buero.ch</a></p>
+    <p><b>Käufe wiederherstellen:</b> Im Spiel unter «Einstellungen» auf «Käufe wiederherstellen» tippen, mit derselben Apple-ID bzw. demselben Google-Konto wie beim Kauf.</p>
+    <p><b>Werbung:</b> Deine Einwilligung änderst du im Spiel unter «Werbe-Einwilligung ändern». Mit «Werbung entfernen» oder «Premium» verschwindet sie ganz.</p>
+    <p class="small en" lang="en">English: Tiefschnee is a retro ski game, <a href="https://apps.apple.com/app/tiefschnee/id6825474063">free on the App Store</a>. Questions: developer@baustelle-buero.ch. Restore purchases and ad consent are in the game's settings.</p>
+  </section>
+
+  <section class="finish" id="ziel">
+    <div class="flag" aria-hidden="true"></div>
+    <div class="card">
+      <h2>Ziel!</h2>
+      <p class="lead">Und jetzt du. Wie weit kommst du im Pulver?</p>
+      <a class="btn" href="https://apps.apple.com/ch/app/tiefschnee/id6825474063">Gratis im App Store</a>
+      <span class="soon">Android: bald in Google Play · Gratis mit Werbung, einmalige Käufe ohne Abo</span>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="card">
+    <a href="datenschutz.html">Datenschutz / Privacy</a> · Florian Buchs, Karl Haueter-Strasse 5, 3770 Zweisimmen, Schweiz · <a href="mailto:developer@baustelle-buero.ch">developer@baustelle-buero.ch</a> · Gemacht im Simmental
+  </div>
+</footer>
+
+<script>
+(() => {
+  const slope = document.getElementById('slope'), action = document.getElementById('action');
+  const sx = slope.getContext('2d'), ax = action.getContext('2d');
+  const metersEl = document.getElementById('meters');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1;
+
+  // deterministic hash -> 0..1
+  const hash = (x, y, s = 0) => { let h = (x * 374761393 + y * 668265263 + s * 1442695041) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+
+  // ski line through the world: slalom across the page
+  const amp = () => Math.min(W * 0.36, 320);
+  // phase chosen so the skier starts at the right edge, beside the text
+  const pathX = y => { const p = (y - H * 0.34) / 300 + Math.PI / 2; return W / 2 + amp() * Math.sin(p) + amp() * 0.12 * Math.sin(y / 97); };
+  const skierScreenY = () => Math.round(H * 0.34);
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    for (const c of [slope, action]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+    sx.setTransform(dpr, 0, 0, dpr, 0, 0); ax.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sx.imageSmoothingEnabled = ax.imageSmoothingEnabled = false;
+    drawSlope();
+  }
+
+  // ---------- slope: low-poly snow, trees, ski track ----------
+  const G = 96, SHADES = ['#ece9f8', '#e2def3', '#f3f1fb', '#d6d1ee', '#ddd8f1', '#cbc5e8', '#f7f6fd'];
+  const pt = (i, j) => [i * G + (hash(i, j, 1) - 0.5) * G * 0.7, j * G + (hash(i, j, 2) - 0.5) * G * 0.7];
+  function snow(oy) {
+    const j0 = Math.floor(oy / G) - 1, j1 = Math.ceil((oy + H) / G) + 1, i1 = Math.ceil(W / G) + 1;
+    for (let j = j0; j < j1; j++) for (let i = -1; i < i1; i++) {
+      const a = pt(i, j), b = pt(i + 1, j), c = pt(i, j + 1), d = pt(i + 1, j + 1);
+      const tris = hash(i, j, 3) > 0.5 ? [[a, b, d], [a, d, c]] : [[a, b, c], [b, d, c]];
+      tris.forEach((t, k) => {
+        sx.fillStyle = SHADES[Math.floor(hash(i, j, 4 + k) * SHADES.length)];
+        sx.beginPath(); sx.moveTo(t[0][0], t[0][1] - oy); sx.lineTo(t[1][0], t[1][1] - oy); sx.lineTo(t[2][0], t[2][1] - oy); sx.closePath(); sx.fill();
+      });
+    }
+  }
+  const TREE = ['....W....', '...WGW...', '..DGGGD..', '...DGD...', '..WGGGW..', '.DGGGGGD.', '..DGGGD..', '.WGGGGGW.', 'DGGGGGGGD', '....T....', '....T....'];
+  const TCOL = { W: '#ffffff', G: '#2f7d50', D: '#1d5236', T: '#6b4a2e' };
+  function sprite(ctx, rows, cols, x, y, u) {
+    for (let r = 0; r < rows.length; r++) for (let c = 0; c < rows[r].length; c++) {
+      const ch = rows[r][c]; if (ch === '.' || !cols[ch]) continue;
+      ctx.fillStyle = cols[ch]; ctx.fillRect(Math.round(x + c * u), Math.round(y + r * u), Math.ceil(u), Math.ceil(u));
+    }
+  }
+  const cellSize = () => (W < 520 ? 105 : 140);
+  function trees(oy) {
+    const u = W < 520 ? 3 : 4;
+    const CELL = cellSize();
+    const j0 = Math.floor((oy - 80) / CELL), j1 = Math.ceil((oy + H + 80) / CELL);
+    const cols = Math.ceil(W / CELL) + 1;
+    for (let j = j0; j < j1; j++) for (let i = 0; i < cols; i++) {
+      if (j < 3 || hash(i, j, 9) > 0.55) continue;
+      const x = i * CELL + hash(i, j, 10) * CELL, y = j * CELL + hash(i, j, 11) * CELL;
+      if (Math.abs(x - pathX(y)) < 54) continue;                       // keep the ski line free
+      const s = u * (hash(i, j, 12) > 0.7 ? 1.4 : 1);
+      sx.fillStyle = 'rgba(120,110,180,.22)';                          // shadow
+      sx.beginPath(); sx.ellipse(x + 6 * s, y - oy + 10.5 * s, 6 * s, 1.8 * s, 0.2, 0, 7); sx.fill();
+      sprite(sx, TREE, TCOL, x - 4.5 * s, y - oy - 0.5 * s, s);
+    }
+  }
+  function track(oy, yEnd) {
+    const y0 = Math.max(skierScreenY(), oy - 20), y1 = Math.min(yEnd, oy + H + 20);
+    if (y1 <= y0) return;
+    sx.strokeStyle = 'rgba(150,140,200,.55)'; sx.lineWidth = 2.5; sx.lineCap = 'round';
+    for (const off of [-5, 5]) {
+      sx.beginPath();
+      for (let y = y0; y <= y1; y += 6) { const x = pathX(y) + off; y === y0 ? sx.moveTo(x, y - oy) : sx.lineTo(x, y - oy); }
+      sx.stroke();
+    }
+  }
+  function drawSlope() {
+    const oy = scrollY;
+    sx.fillStyle = '#e9e6f7'; sx.fillRect(0, 0, W, H);
+    snow(oy);
+    track(oy, oy + skierScreenY());
+    trees(oy);
+  }
+
+  // ---------- action layer: skier, spray, flakes ----------
+  const SKIER = ['...YYY...', '..YYYYY..', '..CCCCC..', '...SSS...', '.RRRRRRR.', 'GRRRrRRRG', 'G.RRrRR.G', 'G.NNNNN.G', 'G.NN.NN.G', '..NN.NN..', '..OO.OO..', '..OO.OO..', '..OO.OO..'];
+  const SCOL = { Y: '#ffc23d', C: '#3fd0d4', S: '#f2b48a', R: '#e0434f', r: '#b5303c', N: '#2a2550', G: '#8a86a8', O: '#ff8a3d' };
+  const WARDEN = ['..BBBBB..', '.BBBBBBB.', '...SSS...', '...SSS...', '.EEEEEEE.', 'GEEEyEEEG', 'G.EEyEE.G', 'G.KKKKK.G', 'G.KK.KK.G', '..KK.KK..', '..WW.WW..', '..WW.WW..', '..WW.WW..'];
+  const WCOL = { B: '#6b4a2e', S: '#f2b48a', E: '#3f8f4f', y: '#ffc23d', K: '#2a2550', G: '#8a86a8', W: '#d0d4e0' };
+  const drawSprite = (rows, cols, x, y, lean, u) => drawRows(rows, cols, x, y, lean, u);
+  function drawSkier(x, y, lean, u) { drawRows(SKIER, SCOL, x, y, lean, u); }
+  function drawRows(ROWS, COLS, x, y, lean, u) {
+    // lower body shears with the lean, so the skis point into the turn
+    for (let r = 0; r < ROWS.length; r++) {
+      const shift = r >= 8 ? Math.round(lean * (r - 7) * 0.6) : (r < 4 ? -Math.round(lean * 0.6) : 0);
+      for (let c = 0; c < ROWS[r].length; c++) {
+        const ch = ROWS[r][c]; if (ch === '.') continue;
+        ax.fillStyle = COLS[ch]; ax.fillRect(Math.round(x + (c - 4.5 + shift) * u), Math.round(y + (r - 12) * u), u, u);
+      }
+    }
+  }
+  let parts = [], flakes = [], lastY = scrollY, lastT = performance.now(), speed = 0;
+  for (let i = 0; i < 40; i++) flakes.push({ x: Math.random(), y: Math.random(), v: 0.3 + Math.random() * 0.7, p: Math.random() * 6 });
+
+  function frame(t) {
+    const dt = Math.min(0.05, Math.max(0, (t - lastT) / 1000)); lastT = t;
+    const oy = scrollY, dy = oy - lastY; lastY = oy;
+    speed += (Math.abs(dy) - speed) * 0.2;
+    // counter runs from 0 m at the start to about 1000 m at the finish line
+    const maxY = Math.max(1, document.documentElement.scrollHeight - H);
+    metersEl.textContent = Math.max(0, Math.round(oy / maxY * 1000));
+    if (dy !== 0) drawSlope();
+
+    ax.clearRect(0, 0, W, H);
+    const sy = skierScreenY(), wy = oy + sy, x = pathX(wy);
+    const slopeDx = pathX(wy + 4) - pathX(wy - 4);
+    const lean = Math.max(-3, Math.min(3, slopeDx * 0.9));
+    const u = W < 520 ? 3 : 4;
+
+    // spray while moving downhill
+    if (dy > 0) {
+      const n = Math.min(10, Math.ceil(dy / 3));
+      for (let i = 0; i < n; i++) parts.push({ x: x + (Math.random() - 0.5) * 18, y: wy + (Math.random() - 0.3) * 6,
+        vx: -Math.sign(slopeDx || 1) * (30 + Math.random() * 70), vy: -20 - Math.random() * 50, life: 0.5 + Math.random() * 0.4, s: 2 + Math.random() * 3 });
+    }
+    parts = parts.filter(p => (p.life -= dt) > 0);
+    for (const p of parts) {
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 120 * dt;
+      ax.fillStyle = `rgba(255,255,255,${Math.min(1, p.life * 2)})`; ax.fillRect(Math.round(p.x), Math.round(p.y - oy), p.s, p.s);
+    }
+    // skier shadow + sprite
+    ax.fillStyle = 'rgba(110,100,170,.28)'; ax.beginPath(); ax.ellipse(x + 4, sy + 2, 4.5 * u, 1.4 * u, 0, 0, 7); ax.fill();
+    drawSkier(x, sy, lean, u);
+
+    // the game warden chases the skier through the section about wildlife zones
+    const zone = document.getElementById('wild').getBoundingClientRect();
+    if (zone.top < sy + 40 && zone.bottom > sy - 260) {
+      const wy2 = wy - 120 + Math.sin(t / 260) * 8, wx = pathX(wy2);
+      const wl = Math.max(-3, Math.min(3, (pathX(wy2 + 4) - pathX(wy2 - 4)) * 0.9));
+      ax.fillStyle = 'rgba(110,100,170,.28)'; ax.beginPath(); ax.ellipse(wx + 4, wy2 - oy + 2, 4.5 * u, 1.4 * u, 0, 0, 7); ax.fill();
+      drawSprite(WARDEN, WCOL, wx, wy2 - oy, wl, u);
+      if (Math.sin(t / 180) > 0) { ax.fillStyle = '#ffc23d'; ax.font = `700 ${4 * u}px Silkscreen, monospace`; ax.fillText('!', wx + 5 * u, wy2 - oy - 12 * u); }
+    }
+
+    // falling snow
+    ax.fillStyle = 'rgba(255,255,255,.9)';
+    for (const f of flakes) {
+      f.y += (f.v * 0.04 + speed * 0.0006) * dt * 10; f.p += dt;
+      if (f.y > 1) { f.y -= 1; f.x = Math.random(); }
+      ax.fillRect(Math.round(f.x * W + Math.sin(f.p) * 6), Math.round(f.y * H), 3, 3);
+    }
+    if (!still) requestAnimationFrame(frame);
+  }
+
+  // distance signs show the meters at which the skier passes them
+  function labelSigns() {
+    const maxY = Math.max(1, document.documentElement.scrollHeight - H);
+    document.querySelectorAll('.sign[data-m]').forEach(el => {
+      const top = el.getBoundingClientRect().top + scrollY - skierScreenY();
+      el.textContent = Math.max(0, Math.round(top / maxY * 100) * 10) + ' M';
+    });
+  }
+  addEventListener('resize', () => { resize(); labelSigns(); });
+  resize(); labelSigns();
+  addEventListener('load', labelSigns);
+  if (still) {
+    addEventListener('scroll', () => { drawSlope(); frame(performance.now()); }, { passive: true });
+    frame(performance.now());
+  } else requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
