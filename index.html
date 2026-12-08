@@ -311,6 +311,7 @@ details.more > summary{cursor:pointer;font-weight:700;padding:6px 0}
 .way li::before{counter-increment:w;content:counter(w);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font:800 17px var(--f-head)}
 .way li:not(:last-child)::after{content:'';position:absolute;left:18px;top:42px;bottom:2px;width:2px;background:var(--line)}
 .way li:last-child{padding-bottom:0}
+.way .note{font-size:14px;color:var(--muted);margin-top:2px}
 .way h3{font-size:18px;font-weight:800}
 .way p{color:var(--muted)}
 .way .pill{font-size:12.5px;padding:3px 9px}
@@ -393,7 +394,8 @@ details.more > summary{cursor:pointer;font-weight:700;padding:6px 0}
 .compare h3{font-size:18px;font-weight:800}
 .compare ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:15px}
 
-/* Verlauf */
+/* Meine Ergebnisse (Verlauf) */
+@media (max-width:420px){.nav-long{display:none}}
 .chartbox{padding:14px}
 .chart{width:100%;height:auto;display:block}
 .chart .gl{stroke:var(--line);stroke-width:1}
@@ -425,6 +427,8 @@ footer{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:va
   .track-segs span{font-size:10.5px}
 }
 @media (max-width:420px){ .logo{gap:7px} .logo svg{width:24px;height:20px} .logo strong{font-size:16.5px} .sec{gap:0} .sec button{padding:6px 6px;font-size:13.5px} }
+@media (max-width:420px){ .appbar-in{gap:6px} .sec button{padding:6px 5px} }
+@media (max-width:400px){ .logo{gap:5px} .logo svg{width:22px;height:19px} .logo strong{font-size:15px} .sec button{padding:6px 4px;font-size:13px} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -438,7 +442,7 @@ footer{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:va
     </button>
     <nav class="sec" aria-label="Bereiche">
       <button data-view="werkzeuge" id="nav-werkzeuge">Werkzeuge</button>
-      <button data-view="verlauf" id="nav-verlauf">Verlauf</button>
+      <button data-view="verlauf" id="nav-verlauf"><span class="nav-long">Meine </span>Ergebnisse</button>
       <button data-view="toolkit" id="nav-toolkit" class="tk">Toolkit</button>
     </nav>
   </div>
@@ -500,13 +504,13 @@ const FIELD_INFO = {
 const infoBtn = (k, id) => `<button class="info" data-info aria-expanded="false" aria-controls="${id}" aria-label="Was heisst ${FIELDS[k]}?">?</button>`;
 const infoTxt = (k, id) => `<p class="finfo" id="${id}" hidden>${FIELD_INFO[k]}</p>`;
 const INDICATORS = [
-  {id:'ablage', field:'org', name:'Ablagestruktur und Dokumentation', steps:['Keine Struktur, keine Standards','Einzelne Regeln vorhanden, informell','Struktur definiert (schriftlich), teilweise genutzt','Struktur verbindlich und wird eingehalten','Ablage und Dokumentation werden aktiv gepflegt und laufend verbessert']},
-  {id:'zust', field:'org', name:'Zuständigkeiten für Daten', steps:['Keine Zuständigkeiten definiert','Zuständigkeiten informell bekannt','Zuständigkeiten definiert (schriftlich), teilweise umgesetzt','Zuständigkeiten klar zugewiesen und eingehalten','Zuständigkeiten überprüft und bei Bedarf angepasst']},
-  {id:'schnitt', field:'org', name:'Schnittstellen und Datenflüsse', steps:['Keine definierten Abläufe zwischen Bereichen','Einzelne Schnittstellenabläufe vorhanden, lückenhaft','Schnittstellen definiert (schriftlich), teilweise aufeinander abgestimmt','Schnittstellen standardisiert und untereinander abgestimmt','Abläufe werden eingehalten, regelmässig überprüft und verbessert']},
-  {id:'entsch', field:'lead', name:'Datenbasierte Entscheidungen', steps:['Entscheidungen ohne Datenbezug, nur Bauchgefühl','Daten werden selten genutzt','Daten werden punktuell genutzt','Entscheidungen basieren mehrheitlich auf Daten','Entscheidungen basieren durchgehend auf Daten und Kennzahlen']},
-  {id:'fuehr', field:'lead', name:'Führung und Priorisierung von Daten', steps:['Keine Priorisierung durch Führung','Führung thematisiert Daten sporadisch','Führung setzt erste Prioritäten','Führung fordert den Umgang mit Daten aktiv ein','Daten sind fester Bestandteil der Führung und werden konsequent eingefordert']},
-  {id:'qual', field:'komp', name:'Datenqualität und Fehlererkennung', steps:['Kein definierter Umgang mit Fehlern','Fehler werden zufällig erkannt','Fehler werden regelmässig erkannt und bei Bedarf behoben','Fehler werden frühzeitig erkannt und behoben','Datenqualität wird aktiv überwacht und verbessert']},
-  {id:'verst', field:'komp', name:'Datenverständnis und Kommunikation', steps:['Kein gemeinsames Verständnis','Uneinheitliches Verständnis vorhanden','Grundverständnis im Team vorhanden','Daten werden aktiv erklärt und verstanden','Einheitliches Verständnis im gesamten Betrieb']}
+  {id:'ablage', field:'org', name:'Ablagestruktur und Dokumentation', q:'Wie sind Pläne, Offerten, Rapporte und Fotos bei euch abgelegt?', steps:['Jeder legt ab, wie er will. Vieles ist nur auf dem Handy oder im Auto.','Es gibt ein paar Gewohnheiten, aber nichts Festes.','Die Ordnerstruktur ist aufgeschrieben, aber nicht alle halten sich daran.','Alle legen gleich ab, und das klappt auch.','Wir räumen regelmässig auf und verbessern die Ablage laufend.']},
+  {id:'zust', field:'org', name:'Zuständigkeiten für Daten', q:'Ist klar, wer was ablegt, nachträgt und weiterleitet?', steps:['Nein, das macht, wer gerade Zeit hat.','Man weiss ungefähr, wer was macht, aber aufgeschrieben ist nichts.','Es ist aufgeschrieben, aber im Alltag hält man sich nur teilweise daran.','Jede Aufgabe hat eine feste Person, und das funktioniert.','Wir prüfen die Zuständigkeiten regelmässig und passen sie an.']},
+  {id:'schnitt', field:'org', name:'Schnittstellen und Datenflüsse', q:'Wie kommen Infos von der Baustelle ins Büro und zurück?', steps:['Irgendwie: Zuruf, WhatsApp, Zettel. Jeder macht es anders.','Für einzelne Sachen gibt es einen festen Weg, der Rest läuft zufällig.','Die Abläufe sind aufgeschrieben, passen aber noch nicht überall zusammen.','Es gibt feste Abläufe, und Büro und Baustelle arbeiten gleich.','Die Abläufe werden eingehalten, und wir verbessern sie regelmässig.']},
+  {id:'entsch', field:'lead', name:'Datenbasierte Entscheidungen', q:'Worauf stützt du dich bei wichtigen Entscheiden, zum Beispiel bei Preisen oder Personal?', steps:['Aufs Bauchgefühl. Zahlen schaue ich nicht an.','Ab und zu schaue ich Zahlen an, aber selten.','Bei einzelnen Entscheiden ziehe ich Zahlen bei.','Meistens entscheide ich anhand von Zahlen.','Wir haben feste Kennzahlen und entscheiden immer damit.']},
+  {id:'fuehr', field:'lead', name:'Führung und Priorisierung von Daten', q:'Wie stark verlangst du als Chef oder Chefin Ordnung bei Ablage und Daten?', steps:['Das Thema kommt bei mir nicht vor.','Ich spreche es ab und zu an, meist wenn etwas schiefläuft.','Ich habe erste Regeln und Prioritäten gesetzt.','Ich verlange es aktiv und frage nach.','Es gehört fest zur Führung, und ich bleibe konsequent dran.']},
+  {id:'qual', field:'komp', name:'Datenqualität und Fehlererkennung', q:'Wie merkt ihr, wenn etwas falsch ist, zum Beispiel Stunden, Masse oder Preise?', steps:['Gar nicht. Fehler fallen erst auf, wenn es zu spät ist.','Durch Zufall.','Meistens merken wir es und korrigieren, wenn nötig.','Wir merken Fehler früh und beheben sie sofort.','Wir prüfen gezielt, damit Fehler gar nicht erst passieren.']},
+  {id:'verst', field:'komp', name:'Datenverständnis und Kommunikation', q:'Versteht dein Team, warum saubere Unterlagen und Daten wichtig sind?', steps:['Nein, das ist niemandem richtig klar.','Jeder sieht es ein bisschen anders.','Die meisten verstehen das Grundprinzip.','Wir erklären es aktiv, und das Team versteht es.','Alle im Betrieb sehen es gleich und ziehen mit.']}
 ];
 const EXAMPLE_VALUES = {ablage:2, zust:2, schnitt:2, entsch:3, fuehr:2, qual:3, verst:3};
 // Pro Indikator: zwei Gratis-Massnahmen; der Rest steht nur im Toolkit-PDF.
@@ -610,7 +614,7 @@ const way = () => `<section class="card block" aria-labelledby="way-h">
       <li><h3>Gratis Büro-Check</h3><p>7 Fragen, 5 Minuten. Du siehst, wo dein Betrieb steht.</p></li>
       <li><h3>Ergebnis und erste Massnahmen</h3><p>Dein Reifegrad und deine drei wichtigsten Baustellen, je mit zwei ersten Schritten. Gratis.</p><button class="btn link" id="go-example">Beispielergebnis ansehen</button></li>
       <li><h3>Toolkit</h3><p>Merkblätter, Vorlagen und Excel-Arbeitsmappe, um alle Massnahmen mit dem Team umzusetzen.</p><span class="pill pro">${esc(SHOP.price)}</span><button class="btn link" data-view="toolkit">Inhalt ansehen</button></li>
-      <li><h3>Büro-Check 1:1</h3><p>Wir schauen gemeinsam, wo es hakt. Danach hast du einen schriftlichen Plan für die nächsten drei Monate.</p><span class="pill free">online CHF&nbsp;330 · vor Ort ab CHF&nbsp;560</span><span class="pill pro">Die ersten fünf Betriebe zahlen den halben Preis</span>${calLink('online','Termin buchen','btn link')}</li>
+      <li><h3>Büro-Check 1:1</h3><p>Wir schauen gemeinsam, wo es hakt. Danach hast du einen schriftlichen Plan für die nächsten drei Monate.</p><span class="pill free">online CHF&nbsp;330 · vor Ort ab CHF&nbsp;560</span><span class="pill pro">Die ersten fünf Betriebe zahlen den halben Preis</span><p class="note">Hast du das Toolkit schon gekauft? Dann wird es dir angerechnet (nicht beim Einführungsangebot).</p>${calLink('online','Termin buchen','btn link')}</li>
     </ol>
   </section>`;
 // Erinnerung an den nächsten Check: drei Monate nach dem letzten abgeschlossenen Check.
@@ -716,7 +720,7 @@ V.start = () => {
   return `<section class="hero">${intro}
     <div class="card first" role="group" aria-labelledby="first-h">
       <div class="qmeta"><b>Frage 1 von 7</b><span class="muted">ca. 5 Minuten</span></div>
-      <h2 id="first-h">Wie sind Pläne, Offerten, Rapporte und Fotos bei euch abgelegt?</h2>
+      <h2 id="first-h">${ind.q}</h2>
       <p class="muted">Tipp auf die Beschreibung, die am ehesten zutrifft. Danach geht es direkt weiter.</p>
       <div class="opts">${opts}</div>
       ${trust()}
@@ -738,8 +742,8 @@ V.fragen = () => {
     <div class="qmeta"><b>${FIELDS[ind.field]}${infoBtn(ind.field, 'fi-q')}</b><span class="muted">Frage ${qi+1} von 7</span></div>
     ${infoTxt(ind.field, 'fi-q')}
     <div class="qbar">${bar}</div>
-    <h2>${ind.name}</h2>
-    <p class="muted">Welche Beschreibung trifft auf deinen Betrieb am ehesten zu?</p>
+    <h2>${ind.q}</h2>
+    <p class="muted">Was trifft auf deinen Betrieb am ehesten zu?</p>
     <div class="opts" role="group" aria-label="Stufen">${opts}</div>
     <div class="qnav">
       <button class="btn" id="q-back" ${qi===0?'disabled':''}>Zurück</button>
@@ -775,7 +779,7 @@ V.ergebnis = () => {
     <div class="actions">
       <button class="btn primary" data-view="massnahmen">Massnahmen ansehen</button>
       <button class="btn" data-view="fragen">Antworten ändern</button>
-      ${state.example ? '' : `<button class="btn link" id="save-hist">Im Verlauf speichern</button>`}
+      ${state.example ? '' : `<button class="btn link" id="save-hist">Ergebnis speichern</button>`}
       <span class="toast" id="toast"></span>
     </div>
     ${state.example ? '' : `<p class="consult-line muted">Lieber gemeinsam anschauen? ${calLink('online','Büro-Check 1:1 buchen','btn link')} · online, CHF&nbsp;330</p>`}
@@ -1006,8 +1010,8 @@ V.toolkit = () => `<div class="head"><span class="kicker tk">Toolkit «Ordnung i
 
 V.verlauf = () => {
   const H = state.history;
-  const head = `<div class="head"><span class="kicker">Verlauf</span><h1>Entwicklung über die Zeit</h1><p class="muted">Mach die Einschätzung alle drei Monate und speichere das Ergebnis. Der Verlauf bleibt nur in diesem Browser.</p></div>`;
-  if(!H.length) return `${head}<div class="empty">Noch kein Ergebnis gespeichert. Nach der Einschätzung im Ergebnis «Im Verlauf speichern» wählen.</div>`;
+  const head = `<div class="head"><span class="kicker">Meine Ergebnisse</span><h1>Entwicklung über die Zeit</h1><p class="muted">Mach den Büro-Check alle drei Monate und speichere das Ergebnis. Deine Ergebnisse bleiben nur in diesem Browser.</p></div>`;
+  if(!H.length) return `${head}<div class="empty">Noch kein Ergebnis gespeichert. Nach dem Büro-Check im Ergebnis «Ergebnis speichern» wählen.</div>`;
   const W=600, Ht=220, L=34, Rr=58, T=16, B=30, y = s => T + (35-s)/28*(Ht-T-B);
   const x = i => H.length===1 ? (L+W-Rr)/2 : L + i/(H.length-1)*(W-L-Rr);
   const fd = iso => new Date(iso).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'2-digit'});
@@ -1132,7 +1136,7 @@ document.addEventListener('click', e => {
   if(t.closest('#q-next')){ clearTimeout(advanceT); if(qi < INDICATORS.length-1){ qi++; go('fragen'); } else go('ergebnis'); return; }
   if(t.closest('#save-hist')){
     const r = score(); state.history.push({date:new Date().toISOString(), betrieb:state.betrieb, total:r.total, stage:r.stage}); save();
-    $('#toast').textContent = 'Im Verlauf gespeichert.'; return;
+    $('#toast').textContent = 'Ergebnis gespeichert.'; return;
   }
   const dh = t.closest('[data-delhist]'); if(dh){ state.history.splice(+dh.dataset.delhist,1); save(); return go('verlauf'); }
   const pt = t.closest('[data-pick-tool]');
