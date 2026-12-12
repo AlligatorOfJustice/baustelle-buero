@@ -504,13 +504,13 @@ const FIELD_INFO = {
 const infoBtn = (k, id) => `<button class="info" data-info aria-expanded="false" aria-controls="${id}" aria-label="Was heisst ${FIELDS[k]}?">?</button>`;
 const infoTxt = (k, id) => `<p class="finfo" id="${id}" hidden>${FIELD_INFO[k]}</p>`;
 const INDICATORS = [
-  {id:'ablage', field:'org', name:'Ablagestruktur und Dokumentation', q:'Wie sind Pläne, Offerten, Rapporte und Fotos bei euch abgelegt?', steps:['Jeder legt ab, wie er will. Vieles ist nur auf dem Handy oder im Auto.','Es gibt ein paar Gewohnheiten, aber nichts Festes.','Die Ordnerstruktur ist aufgeschrieben, aber nicht alle halten sich daran.','Alle legen gleich ab, und das klappt auch.','Wir räumen regelmässig auf und verbessern die Ablage laufend.']},
-  {id:'zust', field:'org', name:'Zuständigkeiten für Daten', q:'Ist klar, wer was ablegt, nachträgt und weiterleitet?', steps:['Nein, das macht, wer gerade Zeit hat.','Man weiss ungefähr, wer was macht, aber aufgeschrieben ist nichts.','Es ist aufgeschrieben, aber im Alltag hält man sich nur teilweise daran.','Jede Aufgabe hat eine feste Person, und das funktioniert.','Wir prüfen die Zuständigkeiten regelmässig und passen sie an.']},
-  {id:'schnitt', field:'org', name:'Schnittstellen und Datenflüsse', q:'Wie kommen Infos von der Baustelle ins Büro und zurück?', steps:['Irgendwie: Zuruf, WhatsApp, Zettel. Jeder macht es anders.','Für einzelne Sachen gibt es einen festen Weg, der Rest läuft zufällig.','Die Abläufe sind aufgeschrieben, passen aber noch nicht überall zusammen.','Es gibt feste Abläufe, und Büro und Baustelle arbeiten gleich.','Die Abläufe werden eingehalten, und wir verbessern sie regelmässig.']},
-  {id:'entsch', field:'lead', name:'Datenbasierte Entscheidungen', q:'Worauf stützt du dich bei wichtigen Entscheiden, zum Beispiel bei Preisen oder Personal?', steps:['Aufs Bauchgefühl. Zahlen schaue ich nicht an.','Ab und zu schaue ich Zahlen an, aber selten.','Bei einzelnen Entscheiden ziehe ich Zahlen bei.','Meistens entscheide ich anhand von Zahlen.','Wir haben feste Kennzahlen und entscheiden immer damit.']},
-  {id:'fuehr', field:'lead', name:'Führung und Priorisierung von Daten', q:'Wie stark verlangst du als Chef oder Chefin Ordnung bei Ablage und Daten?', steps:['Das Thema kommt bei mir nicht vor.','Ich spreche es ab und zu an, meist wenn etwas schiefläuft.','Ich habe erste Regeln und Prioritäten gesetzt.','Ich verlange es aktiv und frage nach.','Es gehört fest zur Führung, und ich bleibe konsequent dran.']},
+  {id:'ablage', field:'org', name:'Ablagestruktur und Dokumentation', q:'Wie sind Pläne, Offerten, Rapporte und Fotos bei euch abgelegt?', steps:['Jeder legt ab, wie er will. Vieles ist nur auf dem Handy oder im Auto.','Es gibt ein paar Gewohnheiten, aber nichts Festes.','Die Ordnerstruktur ist aufgeschrieben, aber nicht alle halten sich daran.','Alle legen gleich ab und das klappt auch.','Wir räumen regelmässig auf und verbessern die Ablage laufend.']},
+  {id:'zust', field:'org', name:'Zuständigkeiten für Daten', q:'Ist klar, wer was ablegt, nachträgt und weiterleitet?', steps:['Nein, das macht, wer gerade Zeit hat.','Man weiss ungefähr, wer was macht, aber aufgeschrieben ist nichts.','Es ist aufgeschrieben, aber im Alltag hält man sich nur teilweise daran.','Jede Aufgabe hat eine feste Person und das funktioniert.','Wir prüfen die Zuständigkeiten regelmässig und passen sie an.']},
+  {id:'schnitt', field:'org', name:'Schnittstellen und Datenflüsse', q:'Wie kommen Infos von der Baustelle ins Büro und zurück?', steps:['Irgendwie: Zuruf, WhatsApp, Zettel. Jeder macht es anders.','Für einzelne Sachen gibt es einen festen Weg, der Rest läuft zufällig.','Die Abläufe sind aufgeschrieben, passen aber noch nicht überall zusammen.','Es gibt feste Abläufe und Büro und Baustelle arbeiten gleich.','Die Abläufe werden eingehalten und wir verbessern sie regelmässig.']},
+  {id:'entsch', field:'lead', name:'Datenbasierte Entscheidungen', q:'Worauf stützt du dich bei wichtigen Entscheiden, zum Beispiel bei Preisen oder welche Aufträge du annimmst?', steps:['Nur aufs Bauchgefühl.','Auf Erfahrung und was Team oder Kunden sagen. Zahlen schaue ich selten an.','Auf Erfahrung und Rückmeldungen, bei grösseren Entscheiden auch auf Zahlen.','Regelmässig auf Zahlen und Rückmeldungen aus Team und Kundschaft.','Auf feste Kennzahlen und geregelte Rückmeldungen, zum Beispiel eine Nachbesprechung nach jedem Auftrag.']},
+  {id:'fuehr', field:'lead', name:'Führung und Priorisierung von Daten', q:'Wie stark verlangst du als Chef oder Chefin Ordnung bei Ablage und Daten?', steps:['Das Thema kommt bei mir nicht vor.','Ich spreche es ab und zu an, meist wenn etwas schiefläuft.','Ich habe erste Regeln und Prioritäten gesetzt.','Ich verlange es aktiv und frage nach.','Es gehört fest zur Führung und ich bleibe konsequent dran.']},
   {id:'qual', field:'komp', name:'Datenqualität und Fehlererkennung', q:'Wie merkt ihr, wenn etwas falsch ist, zum Beispiel Stunden, Masse oder Preise?', steps:['Gar nicht. Fehler fallen erst auf, wenn es zu spät ist.','Durch Zufall.','Meistens merken wir es und korrigieren, wenn nötig.','Wir merken Fehler früh und beheben sie sofort.','Wir prüfen gezielt, damit Fehler gar nicht erst passieren.']},
-  {id:'verst', field:'komp', name:'Datenverständnis und Kommunikation', q:'Versteht dein Team, warum saubere Unterlagen und Daten wichtig sind?', steps:['Nein, das ist niemandem richtig klar.','Jeder sieht es ein bisschen anders.','Die meisten verstehen das Grundprinzip.','Wir erklären es aktiv, und das Team versteht es.','Alle im Betrieb sehen es gleich und ziehen mit.']}
+  {id:'verst', field:'komp', name:'Datenverständnis und Kommunikation', q:'Versteht dein Team, warum saubere Unterlagen und Daten wichtig sind?', steps:['Nein, das ist niemandem richtig klar.','Jeder sieht es ein bisschen anders.','Die meisten verstehen das Grundprinzip.','Wir erklären es aktiv und das Team versteht es.','Alle im Betrieb sehen es gleich und ziehen mit.']}
 ];
 const EXAMPLE_VALUES = {ablage:2, zust:2, schnitt:2, entsch:3, fuehr:2, qual:3, verst:3};
 // Pro Indikator: zwei Gratis-Massnahmen; der Rest steht nur im Toolkit-PDF.
@@ -543,8 +543,8 @@ const buyBtn = (label='Toolkit kaufen') => SHOP.url
 const CAL = {online:'https://cal.com/baustelle-buero/buero-check-online', vorort:'https://cal.com/baustelle-buero/buero-check-vor-ort'};
 const calLink = (k, label, cls='btn') => `<a class="${cls} cal" data-cal="${k}" href="${CAL[k]}" target="_blank" rel="noopener">${label}</a>`;
 const consult = () => `<aside class="card consult"><div><span class="kicker">Büro-Check 1:1</span><h2>Lieber gemeinsam anschauen?</h2>
-  <p class="muted">Wir schauen zusammen, wo es in deinem Büro hakt. Danach bekommst du einen schriftlichen Plan für die nächsten drei Monate. Online CHF&nbsp;330, vor Ort ab CHF&nbsp;560. Einführungsangebot: Die ersten fünf Betriebe, die buchen, zahlen den halben Preis.</p></div>
-  <div class="actions">${calLink('online','Online-Termin')}${calLink('vorort','Termin vor Ort')}</div></aside>`;
+  <p class="muted">Wir schauen zusammen, wo es in deinem Büro hakt. Danach bekommst du einen schriftlichen Plan für die nächsten drei Monate. Ab CHF&nbsp;330.</p></div>
+  <div class="actions">${calLink('online','Online-Termin')}${calLink('vorort','Termin vor Ort')}<button class="btn link" data-view="toolkit">Alle Preise</button></div></aside>`;
 const ME = {linkedin:'https://www.linkedin.com/in/florian-buchs-429490126', email:'developer@baustelle-buero.ch'};
 const aboutLinks = () => `<div class="about-links"><a class="btn small" href="mailto:${ME.email}">E-Mail schreiben</a><a class="btn small" href="${ME.linkedin}" target="_blank" rel="noopener">LinkedIn</a></div>`;
 const about = () => `<section class="card about" aria-labelledby="about-h">
@@ -613,9 +613,10 @@ const way = () => `<section class="card block" aria-labelledby="way-h">
     <ol class="way">
       <li><h3>Gratis Büro-Check</h3><p>7 Fragen, 5 Minuten. Du siehst, wo dein Betrieb steht.</p></li>
       <li><h3>Ergebnis und erste Massnahmen</h3><p>Dein Reifegrad und deine drei wichtigsten Baustellen, je mit zwei ersten Schritten. Gratis.</p><button class="btn link" id="go-example">Beispielergebnis ansehen</button></li>
-      <li><h3>Toolkit</h3><p>Merkblätter, Vorlagen und Excel-Arbeitsmappe, um alle Massnahmen mit dem Team umzusetzen.</p><span class="pill pro">${esc(SHOP.price)}</span><button class="btn link" data-view="toolkit">Inhalt ansehen</button></li>
-      <li><h3>Büro-Check 1:1</h3><p>Wir schauen gemeinsam, wo es hakt. Danach hast du einen schriftlichen Plan für die nächsten drei Monate.</p><span class="pill free">online CHF&nbsp;330 · vor Ort ab CHF&nbsp;560</span><span class="pill pro">Die ersten fünf Betriebe zahlen den halben Preis</span><p class="note">Hast du das Toolkit schon gekauft? Dann wird es dir angerechnet (nicht beim Einführungsangebot).</p>${calLink('online','Termin buchen','btn link')}</li>
+      <li><h3>Toolkit</h3><p>Merkblätter, Vorlagen und Excel-Arbeitsmappe, um alle Massnahmen mit dem Team umzusetzen. Einmalig ${esc(SHOP.price)}.</p></li>
+      <li><h3>Büro-Check 1:1</h3><p>Wir schauen gemeinsam, wo es hakt. Danach hast du einen schriftlichen Plan für die nächsten drei Monate. Ab CHF&nbsp;330.</p></li>
     </ol>
+    <button class="btn link" data-view="toolkit">Inhalt, Preise und Termine ansehen</button>
   </section>`;
 // Erinnerung an den nächsten Check: drei Monate nach dem letzten abgeschlossenen Check.
 const checkDates = () => {
@@ -666,16 +667,16 @@ const journey = () => {
       <li class="${cls(0)}"><h3>Gratis Büro-Check</h3>${reminder()}</li>
       <li class="${cls(1)}"><h3>Erste Massnahmen umsetzen</h3><p>${m} von ${mt} erledigt</p><span class="mini" aria-hidden="true"><i style="width:${mt ? Math.round(m/mt*100) : 100}%"></i></span><button class="btn link" data-view="massnahmen">${m === mt ? 'Massnahmen ansehen' : 'Zu den Massnahmen'}</button></li>
       <li class="${cls(2)}"><h3>Toolkit</h3><p>Alle Massnahmen, Vorlagen und die Excel-Arbeitsmappe, um mit dem Team weiterzumachen.</p>${state.way.toolkit ? '' : `<div class="actions">${buyBtn()}<button class="btn link" data-view="toolkit">Inhalt ansehen</button></div>`}${tick('toolkit','Habe ich schon')}</li>
-      <li class="${cls(3)}"><h3>Büro-Check 1:1</h3><p>Wir schauen gemeinsam, wo es hakt. Danach hast du einen schriftlichen Plan für die nächsten drei Monate.</p>${state.way.beratung ? '' : `<span class="pill free">online CHF&nbsp;330 · vor Ort ab CHF&nbsp;560</span><span class="pill pro">Die ersten fünf Betriebe zahlen den halben Preis</span><div class="actions">${calLink('online','Online-Termin','btn small')}${calLink('vorort','Termin vor Ort','btn small')}</div>`}${tick('beratung','Termin gebucht')}</li>
+      <li class="${cls(3)}"><h3>Büro-Check 1:1</h3><p>Wir schauen gemeinsam, wo es hakt. Danach hast du einen schriftlichen Plan für die nächsten drei Monate.</p>${state.way.beratung ? '' : `<div class="actions">${calLink('online','Online-Termin','btn small')}${calLink('vorort','Termin vor Ort','btn small')}<button class="btn link" data-view="toolkit">Preise</button></div>`}${tick('beratung','Termin gebucht')}</li>
     </ol>
   </section>`;
 };
 const FAQ = [
   ['Für wen ist baustelle-büro gedacht?', 'Für Chefinnen und Chefs von Handwerks- und Gartenbaubetrieben, die merken, dass das Büro nicht mehr mitkommt, aber nicht wissen, wo anfangen.'],
   ['Muss ich eine neue Software kaufen?', 'Nein. Meistens reicht, was du schon hast. Zuerst geht es um Regeln, Zuständigkeiten und Gewohnheiten, erst dann um Werkzeuge.'],
-  ['Was kostet es?', 'Der Büro-Check ist gratis. Das Toolkit kostet CHF 29. Der Büro-Check 1:1 kostet online CHF 330 und vor Ort ab CHF 560. Wer das Toolkit schon gekauft hat, bekommt es an die Beratung angerechnet (nicht beim Einführungsangebot).'],
+  ['Was kostet es?', 'Der Büro-Check ist gratis. Das Toolkit kostet CHF 29, der Büro-Check 1:1 ab CHF 330. Alle Details findest du unter «Toolkit».'],
   ['Wie viel Zeit muss ich investieren?', 'Der Check dauert 5 Minuten. Die Massnahmen sind so gewählt, dass du sie neben dem Tagesgeschäft umsetzen kannst, eine nach der anderen.'],
-  ['Was passiert mit meinen Antworten?', 'Sie bleiben in deinem Browser. Es braucht keine Anmeldung, und es werden keine Antworten an mich übertragen.'],
+  ['Was passiert mit meinen Antworten?', 'Sie bleiben in deinem Browser. Es braucht keine Anmeldung und es werden keine Antworten an mich übertragen.'],
   ['Wann sind Termine möglich?', 'Online am Mittwoch- und Donnerstagabend, vor Ort am Samstag. Freie Termine siehst du direkt bei der Buchung.']
 ];
 const faq = () => `<section class="card block faq" aria-labelledby="faq-h">
@@ -782,7 +783,7 @@ V.ergebnis = () => {
       ${state.example ? '' : `<button class="btn link" id="save-hist">Ergebnis speichern</button>`}
       <span class="toast" id="toast"></span>
     </div>
-    ${state.example ? '' : `<p class="consult-line muted">Lieber gemeinsam anschauen? ${calLink('online','Büro-Check 1:1 buchen','btn link')} · online, CHF&nbsp;330</p>`}
+    ${state.example ? '' : `<p class="consult-line muted">Lieber gemeinsam anschauen? ${calLink('online','Büro-Check 1:1 buchen','btn link')}</p>`}
     ${state.example ? '' : `<section class="card share" aria-labelledby="share-h">
       <img id="share-img" alt="Ergebnisbild: Reifegrad ${r.stage} von 5, ${r.total} von 35 Punkten" width="1080" height="1080">
       <div class="share-txt">
